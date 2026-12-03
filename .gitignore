@@ -1,0 +1,35 @@
+# Build
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Test results
+**/TestResults/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+secrets.json
+
+# Publish
+**/publish/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
