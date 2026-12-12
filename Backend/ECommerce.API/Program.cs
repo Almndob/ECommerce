@@ -1,15 +1,13 @@
 
-using ECommerce.API.Helper;
+
 using ECommerce.Application;
 using ECommerce.Infrastructure;
-using ECommerce.Infrastructure.Identity;
-using ECommerce.Infrastructure.Persistence;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
-// map the JWT class 
-builder.Services.Configure<JWT>(
-    builder.Configuration.GetSection("JWT"));
+
 
 
 // Register Application services
@@ -17,6 +15,34 @@ builder.Services.AddApplication();
 
 // Register Infrastructure services
 builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+    .AddJwtBearer(options => {
+        options.RequireHttpsMetadata = true;
+        options.SaveToken = false;
+        options.TokenValidationParameters =
+        new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+
+            ValidIssuer = builder.Configuration["JWT:Issuer"],
+            ValidAudience = builder.Configuration["JWT:Audience"],
+
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(
+                    builder.Configuration["JWT:Key"]!
+                )
+            ),
+
+        };
+    });
 
 // Register Controllers
 builder.Services.AddControllers();
@@ -36,7 +62,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

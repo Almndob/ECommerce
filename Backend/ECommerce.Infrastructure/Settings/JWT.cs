@@ -1,4 +1,8 @@
-﻿namespace ECommerce.API.Helper
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ECommerce.Infrastructure.Setting
 {
     /// <summary>
     /// يجمع إعدادات إنشاء والتحقق من JWT (JSON Web Token)
