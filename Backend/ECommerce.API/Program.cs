@@ -1,6 +1,8 @@
 
 
+using ECommerce.API.Security;
 using ECommerce.Application;
+using ECommerce.Application.Common.Security;
 using ECommerce.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -8,6 +10,11 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
+// Register CurrentUserService using httpContextAccessor
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddScoped<IcurrentUserService, CurrentUserService>();
 
 
 // Register Application services

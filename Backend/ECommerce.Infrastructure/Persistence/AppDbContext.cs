@@ -17,6 +17,9 @@ public class AppDbContext : IdentityDbContext<AppUser>
 
     public DbSet<Product> Products => Set<Product>();
 
+    public DbSet<Cart> Carts => Set<Cart>();
+    public DbSet<CartItem> CartItems => Set<CartItem>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
