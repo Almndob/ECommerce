@@ -47,7 +47,7 @@ namespace ECommerce.API.Controllers
         }
 
         // POST: api/Category
-       // [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<CategoryResponse>> Create(
             [FromBody] CreateCategoryRequest request,
@@ -73,7 +73,7 @@ namespace ECommerce.API.Controllers
         }
 
         // PUT: api/Category/5
-       // [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(
             int id,

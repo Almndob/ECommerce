@@ -1,6 +1,7 @@
 ﻿using ECommerce.Application.Common.Models;
 using ECommerce.Application.Features.Products;
 using ECommerce.Application.Features.Products.DTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -43,6 +44,7 @@ namespace ECommerce.API.Controllers
             if(product is null) return NotFound();
             return Ok(product);
         }
+        [Authorize(Roles = "Admin")]
 
         [HttpPost]
         public async Task<ActionResult<ProductResponse>> Create(
@@ -74,6 +76,9 @@ namespace ECommerce.API.Controllers
             }
 
         }
+
+
+        [Authorize(Roles = "Admin")]
 
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(
@@ -107,6 +112,7 @@ namespace ECommerce.API.Controllers
             }
         }
 
+        [Authorize(Roles = "Admin")]
 
         [HttpPatch("{id:int}/deactivate")]
         public async Task<IActionResult> Deactivate(int id, CancellationToken cancellationToken)
@@ -119,10 +125,12 @@ namespace ECommerce.API.Controllers
             return NoContent();
         }
 
+        [Authorize(Roles = "Admin")]
+
         [HttpPatch("{id:int}/activate")]
         public async Task<IActionResult> Activate(
-    int id,
-    CancellationToken cancellationToken)
+            int id,
+            CancellationToken cancellationToken)
         {
             var activated = await _productService.ActivateAsync(
                 id,
