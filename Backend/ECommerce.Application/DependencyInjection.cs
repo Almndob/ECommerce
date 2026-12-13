@@ -1,4 +1,5 @@
 using ECommerce.Application.Features.Categories;
+using ECommerce.Application.Features.Products;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ECommerce.Application;
@@ -9,6 +10,7 @@ public static class DependencyInjection
         this IServiceCollection services)
     {
         services.AddScoped<CategoryService>();
+        services.AddScoped<ProductService>();
         return services;
     }
 }

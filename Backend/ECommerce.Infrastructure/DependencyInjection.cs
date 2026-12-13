@@ -11,6 +11,7 @@ using Microsoft.Extensions.DependencyInjection;
 using ECommerce.Infrastructure.Setting;
 using ECommerce.Application.Features.Categories;
 using ECommerce.Infrastructure.Repositories;
+using ECommerce.Application.Features.Products;
 namespace ECommerce.Infrastructure;
 
 public static class DependencyInjection
@@ -41,6 +42,8 @@ public static class DependencyInjection
 
         //Register CategoryRepository
         services.AddScoped<ICategoryRepository, CategoryRepository>();
+        //Register ProductRepository
+        services.AddScoped<IProductRepository, ProductRepository>();
 
         return services;
     }
