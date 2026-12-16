@@ -1,8 +1,6 @@
-﻿using ECommerce.Application.Features.Categories.DTOs;
+﻿using ECommerce.Application.Common.Exceptions;
+using ECommerce.Application.Features.Categories.DTOs;
 using ECommerce.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ECommerce.Application.Features.Categories
 {
@@ -32,7 +30,11 @@ namespace ECommerce.Application.Features.Categories
             }
             var category = await _categoryRepository.GetByIdAsync(id, cancellationToken);
 
-            return category is null ? null : MapToResponse(category);
+
+            return category is null ?
+                throw new NotFoundException(
+                    "Category was not found.") 
+                : MapToResponse(category);
         }
 
         public async Task<CategoryResponse> CreateAsync(
@@ -43,7 +45,8 @@ namespace ECommerce.Application.Features.Categories
             var exist = await _categoryRepository.ExistsByNameAsync(name, cancellationToken:cancellationToken);
             if (exist)
             {
-                throw new InvalidOperationException("Category name already exists.");
+                throw new ValidationException(
+                    "Category name already exists.");
             }
             var category = new Category
             {
@@ -65,15 +68,16 @@ namespace ECommerce.Application.Features.Categories
         {
             if (id <= 0)
             {
-                throw new ArgumentOutOfRangeException(
-                    nameof(id),
+                throw new ValidationException(
                     "Category ID must be greater than zero.");
             }
 
+
             var category = await _categoryRepository.GetByIdAsync(id, cancellationToken:cancellationToken);
-            if(category is null)
+            if (category is null)
             {
-                return false;
+                throw new NotFoundException(
+                    "Category was not found.");
             }
 
             var name = request.Name.Trim();
@@ -81,7 +85,7 @@ namespace ECommerce.Application.Features.Categories
             var exist = await _categoryRepository.ExistsByNameAsync(name,id,cancellationToken:cancellationToken);
             if (exist)
             {
-                throw new InvalidOperationException("Category name already exists.");
+                throw new ValidationException("Category name already exists.");
             }
 
             category.Name = name;

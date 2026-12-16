@@ -1,5 +1,6 @@
 
 
+using ECommerce.API.Middleware;
 using ECommerce.API.Security;
 using ECommerce.Application;
 using ECommerce.Application.Common.Security;
@@ -69,6 +70,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseMiddleware<GlobalExceptionMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 

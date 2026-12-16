@@ -23,7 +23,7 @@ namespace ECommerce.Application.Features.Products
               && parameters.MaxPrice.HasValue
               && parameters.MinPrice > parameters.MaxPrice)
             {
-                throw new ArgumentException("Minimun price cannot be greater than Maximun Price");
+                throw new ValidationException("Minimun price cannot be greater than Maximun Price");
             }
 
            return await _repository.SearchAsync(parameters, cancellationToken);
@@ -40,7 +40,13 @@ namespace ECommerce.Application.Features.Products
             CreateProductRequest request,
             CancellationToken cancellationToken = default)
         {
+            if (string.IsNullOrWhiteSpace(request.Name))
+            {
+                throw new ValidationException("Product name is required.");
+
+            }
             ValidatePriceAndStock(request.Price, request.StockQuantity);
+
 
             var name = request.Name.Trim();
             // check Category exists
@@ -48,7 +54,7 @@ namespace ECommerce.Application.Features.Products
 
             if (!categoryExists)
             {
-                throw new ArgumentException("Category does not exist or is inActive.");
+                throw new ValidationException("Category does not exist or is inActive.");
             }
 
             // check Product exists
@@ -56,7 +62,7 @@ namespace ECommerce.Application.Features.Products
             var productExist = await _repository.ExistsByNamwAsync(name, cancellationToken:cancellationToken);
             if (productExist)
             {
-                throw new ArgumentException("Product aleardy exist.");
+                throw new ValidationException("Product aleardy exist.");
             }
 
             var product = new Product
@@ -85,14 +91,27 @@ namespace ECommerce.Application.Features.Products
             UpdateProductRequest request,
             CancellationToken cancellationToken = default)
         {
+            if (id <= 0)
+            {
+                throw new ValidationException("Invalid product ID.");
+
+            }
+
             ValidatePriceAndStock(request.Price, request.StockQuantity);
+
+            if (string.IsNullOrWhiteSpace(request.Name))
+            {
+                throw new ValidationException("Product name is required.");
+
+            }
             var product = await _repository.GetByIdAsync(id, cancellationToken);
+
             if (product is null) return false;
             var name = request.Name.Trim();
             var categoryExist = await _repository.CategoryExistsAsync(id, cancellationToken);
             if (!categoryExist)
             {
-                throw new ArgumentException("Category does not exist or is InActive.");
+                throw new ValidationException("Category does not exist or is InActive.");
             }
             product.Name = name;
             product.Description = request.Description?.Trim();
@@ -115,27 +134,27 @@ namespace ECommerce.Application.Features.Products
             return true;
         }
 
-        public async Task<bool> ActivateAsync(
-            int id,
-            CancellationToken cancellationToken = default)
-        {
-            var product = await _repository.GetByIdAsync(
-                id,
-                cancellationToken);
+            public async Task<bool> ActivateAsync(
+                int id,
+                CancellationToken cancellationToken = default)
+            {
+                var product = await _repository.GetByIdAsync(
+                    id,
+                    cancellationToken);
 
-            if (product is null)
-                return false;
+                if (product is null)
+                    return false;
 
-            if (product.IsActive)
-                return false;
+                if (product.IsActive)
+                    return false;
 
-            product.IsActive = true;
-            product.UpdatedAtUtc = DateTime.UtcNow;
+                product.IsActive = true;
+                product.UpdatedAtUtc = DateTime.UtcNow;
 
-            await _repository.SaveChangesAsync(cancellationToken);
+                await _repository.SaveChangesAsync(cancellationToken);
 
-            return true;
-        }
+                return true;
+            }
 
 
 
@@ -150,11 +169,12 @@ namespace ECommerce.Application.Features.Products
         {
             if(price < 0)
             {
-                throw new ArgumentException("Price must be greater than zero.");
+                throw new 
+                    ValidationException("Price must be greater than zero.");
             }
             if(stock < 0)
             {
-                throw new ArgumentException("Stock quantity cannot be negative.");
+                throw new ValidationException("Stock quantity cannot be negative.");
             }
         }
 

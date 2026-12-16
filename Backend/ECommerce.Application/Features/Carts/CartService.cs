@@ -1,9 +1,9 @@
 ﻿
 
+using ECommerce.Application.Common.Exceptions;
 using ECommerce.Application.Common.Security;
 using ECommerce.Application.Features.Carts.DTOs;
 using ECommerce.Domain.Entities;
-using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography;
 
 namespace ECommerce.Application.Features.Carts
@@ -64,7 +64,7 @@ namespace ECommerce.Application.Features.Carts
             // Ensure that the requested product exists.
             if (product is null)
             {
-                throw new KeyNotFoundException("Product was not found.");
+                throw new NotFoundException("Product was not found.");
             }
 
             if (!product.IsActive)
@@ -129,7 +129,7 @@ namespace ECommerce.Application.Features.Carts
 
             if (cart is null)
             {
-                throw new KeyNotFoundException("Cart was not found.");
+                throw new NotFoundException("Cart was not found.");
             }
 
             // Get the item from the cart
@@ -138,7 +138,7 @@ namespace ECommerce.Application.Features.Carts
 
             if (item is null)
             {
-                throw new KeyNotFoundException("Cart item was not found.");
+                throw new NotFoundException("Cart item was not found.");
             }
 
             // Validate the requested quantity
@@ -178,14 +178,14 @@ namespace ECommerce.Application.Features.Carts
 
             if (cart is null)
             {
-                throw new KeyNotFoundException("Cart was not found.");
+                throw new NotFoundException("Cart was not found.");
             }
 
             var item = await _cartRepository.GetItemAsync(cart.Id, productId, cancellationToken);
 
             if( item is null)
             {
-                throw new KeyNotFoundException("Cart Item was not Found.");
+                throw new NotFoundException("Cart Item was not Found.");
             }
             _cartRepository.RemoveItem(item);
             cart.UpdatedUtc = DateTime.UtcNow;
@@ -216,10 +216,11 @@ namespace ECommerce.Application.Features.Carts
         /// </summary>
         private string GetRequiredUserId()
         {
-            if(!_currentUserService.IsAuthenticated ||
-                string.IsNullOrWhiteSpace(_currentUserService.UserId))
+            if (!_currentUserService.IsAuthenticated ||
+                 string.IsNullOrWhiteSpace(_currentUserService.UserId))
             {
-                throw new UnauthorizedAccessException("Anthentication is required.");
+                throw new UnauthorizedException(
+                    "Authentication is required.");
             }
 
             return _currentUserService.UserId;
