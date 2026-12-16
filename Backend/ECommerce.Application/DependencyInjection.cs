@@ -1,3 +1,4 @@
+using ECommerce.Application.Features.Carts;
 using ECommerce.Application.Features.Categories;
 using ECommerce.Application.Features.Products;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,6 +12,7 @@ public static class DependencyInjection
     {
         services.AddScoped<CategoryService>();
         services.AddScoped<ProductService>();
+        services.AddScoped<CartService>();
         return services;
     }
 }

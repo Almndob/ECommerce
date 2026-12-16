@@ -12,6 +12,7 @@ using ECommerce.Infrastructure.Setting;
 using ECommerce.Application.Features.Categories;
 using ECommerce.Infrastructure.Repositories;
 using ECommerce.Application.Features.Products;
+using ECommerce.Application.Features.Carts;
 namespace ECommerce.Infrastructure;
 
 public static class DependencyInjection
@@ -44,7 +45,8 @@ public static class DependencyInjection
         services.AddScoped<ICategoryRepository, CategoryRepository>();
         //Register ProductRepository
         services.AddScoped<IProductRepository, ProductRepository>();
-
+        // Register CartRepository
+        services.AddScoped<ICartRepository, CartRepository>();
         return services;
     }
 }
