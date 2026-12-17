@@ -180,18 +180,7 @@ namespace ECommerce.Application.Features.Products
 
         private static void NormalizeParameters(ProductQueryParameters parameters)
         {
-            if(parameters.Page < 1)
-            {
-                parameters.Page = 1;
-            }
-            if(parameters.PageSize < 1)
-            {
-                parameters.PageSize = 10;
-            }
-            if(parameters.PageSize > 100)
-            {
-                parameters.PageSize = 100;
-            }
+          
             if(parameters.MinPrice  < 0)
             {
                 parameters.MinPrice = 0;
